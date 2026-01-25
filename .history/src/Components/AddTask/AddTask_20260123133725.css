@@ -1,0 +1,64 @@
+.addTask{
+  width: 35vw;
+  align-items: center;
+  margin: 5vh auto;
+}
+
+
+button.active {
+  background-color: #4caf50;
+  color: white;
+}
+
+.inputAndLanguages{
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.inputAndLanguages div{
+  display: flex;
+}
+.inputAndLanguages div button{
+  padding: 1vh 2vw;
+
+}
+.inputAndStatus{
+  display: grid;
+  grid-template-columns: 0.75fr 0.25fr;
+}
+select{
+  font-size: 1.5em;
+}
+
+.addBtn{
+  width: 80%;
+}
+
+.html.active{
+  background-color: #4caf50;
+}
+.css.active{
+  background-color: #7c1545;
+}
+
+.javascript.active{
+  background-color: rgb(141, 107, 44);
+}
+
+.react.active{
+  background-color: #3b065a;
+}
+.HTML{
+  background: #4caf50;
+}
+
+.inputAndStatus .todo{
+  background: #B60703;
+}
+
+.inputAndStatus .pending{
+  background: #BB7F34;
+}
+
+.inputAndStatus .finish{
+  background: #187B1B;
+}

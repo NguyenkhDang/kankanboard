@@ -1,0 +1,29 @@
+.taskSpotLight{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 80vw;
+  margin: 0 auto;
+}
+
+
+.column{
+  background-color: white;
+  border: 1px solid black;
+  height: 65vh;
+  min-height: auto;
+}
+
+.column div{
+  padding-left: 1vw;
+}
+
+.column h1{
+  font-size: 2.5em;
+}
+
+.todo-column h1{
+  text-shadow: #474747 3px 5px 2px, 36px 33px 2px rgba(161,24,21,0);
+  color: #FFFFFF;
+  background: #B60703;
+  margin-top:0 ;
+}

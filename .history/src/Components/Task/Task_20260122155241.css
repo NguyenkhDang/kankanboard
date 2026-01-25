@@ -1,0 +1,30 @@
+.task{
+  display: flex;
+  touch-action: none;
+  height: 5vh;
+}
+.tag {
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 12px;
+  background: #eee;
+  border-radius: 4px;
+}
+.languages{
+  height: 5vh;
+}
+
+.HTML{
+  background: #4caf50;
+}
+
+.CSS{
+  background-color: #7c1545;
+}
+.JAVASCRIPT{
+  background-color: rgb(141, 107, 44);
+}
+
+.REACT{
+  background-color: #3b065a;
+}

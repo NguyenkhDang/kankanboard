@@ -1,0 +1,61 @@
+import { useState } from "react"
+import "./AddTask.css"
+const AddTask = ({ onSubmit }) => {
+  const [addTask, setAddTask] = useState({
+    title: "",
+    codeLanguage: [],
+    status: ""
+  })
+
+  const handleSubmit = () => {
+    if (!addTask.title.trim()) return
+    onSubmit(addTask)
+    setAddTask({
+      title: "",
+      codeLanguage: [],
+      status: ""
+  })
+}
+
+
+  return (
+    <div className="addTask">
+      <div className="inputAndStatus">
+        <div className="inputAndLanguages">
+          <input
+          type="text"
+          value={addTask.title}
+          onChange={e => setAddTask({...addTask, title: e.target.value})}
+          />
+          <div>
+            <button onClick={() => 
+              setAddTask({...addTask, codeLanguage: "HTML"})}
+                    className= {`html ${addTask.codeLanguage.includes("HTML") ? "active" : ""}`}
+              >HTML</button>
+            <button onClick={() => 
+              setAddTask({...addTask, codeLanguage: "CSS"})}
+                    className= {`css ${addTask.codeLanguage.includes("CSS") ? "active" : ""}`}>CSS</button>
+            <button onClick={() => setAddTask({...addTask, codeLanguage: "JAVASCRIPT"})}>JAVASCRIPT</button>
+            <button onClick={() => setAddTask({...addTask, codeLanguage: "REACT"})}>REACT</button>
+            </div>
+        </div>
+        <select
+          value={addTask.status}
+          onChange={e =>
+            setAddTask({...addTask, status: e.target.value })
+          }>
+          <option value={""}>Select Status</option>
+          <option value={"todo"}>To Do</option>
+          <option value={"pending"}>Pending</option>
+          <option value={"finish"}>Finish</option>
+        </select>
+      </div>
+
+          {addTask.codeLanguage}
+      <button onClick={handleSubmit}>Add</button>
+      <button onClick={() => console.log(addTask)}>Test</button>
+    </div>
+  )
+}
+
+export default AddTask

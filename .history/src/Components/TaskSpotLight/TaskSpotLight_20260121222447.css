@@ -1,0 +1,13 @@
+.taskSpotLight{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  place-items: center;
+}
+
+.taskSpotLight div{
+  background-color: white;
+}
+
+.todo-column{
+  height: 500px;
+}s

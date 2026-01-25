@@ -1,0 +1,60 @@
+import "./TaskSpotLight.css"
+import { SortableContext, verticalListSortingStrategy, useDroppable } from "@dnd-kit/sortable"
+import { Task } from "../Task/Task"
+import { Pending } from "../Pending/Pending"
+import { Finish } from "../Finish/Finish"
+
+function TaskSpotLight({ task, onDeleteTask }) {
+
+  const todo = task.filter(e => e.status === "todo")
+  const pending = task.filter(e => e.status === "pending")
+  const finish = task.filter(e => e.status === "finish")
+
+  const { setNodeRef: todoRef } = useDroppable({ id: "todo" })
+  const { setNodeRef: pendingRef } = useDroppable({ id: "pending" })
+  const { setNodeRef: finishRef } = useDroppable({ id: "finish" })
+
+  return (
+    <div className="taskSpotLight">
+
+      <div ref={todoRef} className="column todo-column">
+        <h1>To do</h1>
+        <SortableContext
+          items={todo.map(t => t.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          {todo.map(task => (
+            <Task key={task.id} {...task} onDelete={onDeleteTask} />
+          ))}
+        </SortableContext>
+      </div>
+
+      <div ref={pendingRef} className="column pending-column">
+        <h1>Pending</h1>
+        <SortableContext
+          items={pending.map(t => t.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          {pending.map(task => (
+            <Pending key={task.id} {...task} onDelete={onDeleteTask} />
+          ))}
+        </SortableContext>
+      </div>
+
+      <div ref={finishRef} className="column finish-column">
+        <h1>Finish</h1>
+        <SortableContext
+          items={finish.map(t => t.id)}
+          strategy={verticalListSortingStrategy}
+        >
+          {finish.map(task => (
+            <Finish key={task.id} {...task} onDelete={onDeleteTask} />
+          ))}
+        </SortableContext>
+      </div>
+
+    </div>
+  )
+}
+
+export default TaskSpotLight

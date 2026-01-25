@@ -1,0 +1,12 @@
+button.active {
+  background-color: #4caf50;
+  color: white;
+}
+
+.tag {
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 12px;
+  background: #eee;
+  border-radius: 4px;
+}

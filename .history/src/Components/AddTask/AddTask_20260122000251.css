@@ -1,0 +1,27 @@
+.addTask{
+  width: 60vw;
+  place-items: center;
+  align-items: ce;
+}
+
+
+button.active {
+  background-color: #4caf50;
+  color: white;
+}
+
+.inputAndLanguages{
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+.inputAndStatus{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.tag {
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 12px;
+  background: #eee;
+  border-radius: 4px;
+}

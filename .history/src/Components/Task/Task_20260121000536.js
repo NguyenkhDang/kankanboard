@@ -1,0 +1,22 @@
+import React from 'react'
+
+import { useSortable } from '@dnd-kit/sortable'
+import {CSS} from "@dnd-kit/utilities"
+import "./Task.css"
+
+export const Task = ({id, title}) => {
+  const {attribute, listeners, setNodeRef, transform, transition} = useSortable({id})
+
+  const style ={
+    transition,
+    transform: CSS.Transform.toString(transform)
+  }
+  return (
+    <div className="task" ref={setNodeRef} {...attribute} {...listeners} style={style}>
+      <div>
+        <input type='checkbox' />
+        {title}
+      </div>
+    </div>
+  )
+}

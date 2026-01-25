@@ -1,0 +1,9 @@
+.task{
+  display: flex;
+  touch-action: none;
+  height: 5vh;
+}
+
+.languages{
+  height: 5vh;
+}

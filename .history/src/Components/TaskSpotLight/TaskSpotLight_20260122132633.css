@@ -1,0 +1,15 @@
+.taskSpotLight{
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 80vw;
+  margin: 0 auto;
+}
+
+.taskSpotLight div{
+  background-color: white;
+}
+
+.column{
+  background-color: white;
+  border: 1px solid black;
+}
