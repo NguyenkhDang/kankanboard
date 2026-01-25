@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/kankanboard/static/css/main.4ec97125.css",
+    "main.js": "/kankanboard/static/js/main.18a61f6f.js",
+    "static/js/453.2350d508.chunk.js": "/kankanboard/static/js/453.2350d508.chunk.js",
+    "index.html": "/kankanboard/index.html",
+    "main.4ec97125.css.map": "/kankanboard/static/css/main.4ec97125.css.map",
+    "main.18a61f6f.js.map": "/kankanboard/static/js/main.18a61f6f.js.map",
+    "453.2350d508.chunk.js.map": "/kankanboard/static/js/453.2350d508.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.4ec97125.css",
+    "static/js/main.18a61f6f.js"
+  ]
+}
