@@ -1,7 +1,7 @@
 import { useState } from "react"
 import "./App.css"
 import TaskSpotLight from "./Components/TaskSpotLight/TaskSpotLight";
-import { closestCorners, DndContext, KeyboardSensor, PointerSensor, TouchSensor, useSensor, useSensors } from "@dnd-kit/core";
+import { closestCenter, DndContext, KeyboardSensor, PointerSensor, TouchSensor, useSensor, useSensors, DragOverlay } from "@dnd-kit/core";
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import AddTask from "./Components/AddTask/AddTask"
 function App() {
@@ -12,6 +12,7 @@ function App() {
     {id: 2, title: "Add Test 2", codeLanguage: ["CSS"], status: "pending"},
     {id: 3, title: "Add Test 3", codeLanguage: ["HTML"], status: "finish"}
   ])
+  const [activeTask, setActiveTask] = useState(null)
 
   const addTask = title => {
     setTask(task => [
@@ -27,27 +28,29 @@ function App() {
     setTask(prev => prev.filter(task => task.id !== id))
   }
 
-  const handleDragEnd = (event) => {
-  const { active, over } = event
-  if (!over) return
-  const activeStatus = active.data.current.status
-  const overStatus =
-    over.data?.current?.status || over.id
-  setTask(tasks => {
-    const activeIndex = tasks.findIndex(e => e.id === active.id)
+  const handleDragEnd = ({ active, over }) => {
 
-    if (activeStatus !== overStatus) {
+
+  if (!over) return
+
+  setTask(tasks => {
+    const activeIndex = tasks.findIndex(t => t.id === active.id)
+    const activeTask = tasks[activeIndex]
+
+    const overStatus = over.data.current.status
+    if (activeTask.status !== overStatus) {
       const updated = [...tasks]
       updated[activeIndex] = {
-        ...updated[activeIndex],
+        ...activeTask,
         status: overStatus
       }
       return updated
     }
-    const overIndex = tasks.findIndex(e => e.id === over.id)
+    const overIndex = tasks.findIndex(t => t.id === over.id)
     return arrayMove(tasks, activeIndex, overIndex)
   })
 }
+
 
 
   const sensors = useSensors(
@@ -62,7 +65,11 @@ function App() {
   return (
     <div className='App'>
       <h1>My Task</h1>
-      <DndContext sensors={sensors} onDragEnd={handleDragEnd}collisionDetection={closestCorners}>
+      <DndContext
+        sensors={sensors}
+        onDragEnd={handleDragEnd}
+        collisionDetection={closestCenter}
+      >
         <AddTask onSubmit={ addTask }/>
         <TaskSpotLight task={task} onDeleteTask={handleDeleteTask}/>
       </DndContext>

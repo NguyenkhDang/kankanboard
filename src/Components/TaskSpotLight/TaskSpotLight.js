@@ -11,9 +11,9 @@ function TaskSpotLight({ task, onDeleteTask }) {
   const pending = task.filter(e => e.status === "pending")
   const finish = task.filter(e => e.status === "finish")
 
-  const { setNodeRef: todoRef, isOver: isTodoOver } = useDroppable({ id: "todo" })
-  const { setNodeRef: pendingRef, isOver: isPendingOver } = useDroppable({ id: "pending" })
-  const { setNodeRef: finishRef, isOver: isFinishOver } = useDroppable({ id: "finish" })
+  const { setNodeRef: todoRef, isOver: isTodoOver } = useDroppable({ id: "todo", data: { status: "todo"} })
+  const { setNodeRef: pendingRef, isOver: isPendingOver } = useDroppable({ id: "pending", data: { status: "pending"} })
+  const { setNodeRef: finishRef, isOver: isFinishOver } = useDroppable({ id: "finish", data: { status: "finish"} })
 
   return (
     <div className="taskSpotLight">

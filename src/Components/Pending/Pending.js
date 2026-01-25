@@ -5,7 +5,7 @@ import {CSS} from "@dnd-kit/utilities"
 import "../Task/Task.css"
 
 export const Pending = ({id, title, codeLanguage, onDelete, status}) => {
-  const {attributes, listeners, setNodeRef, transform, transition} = useSortable({id, data: { status }})
+  const {attributes, listeners, setNodeRef, transform, transition} = useSortable({id, data: { type: "task", status }})
 
   const style ={
     transition,
