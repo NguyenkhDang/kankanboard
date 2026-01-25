@@ -3,6 +3,8 @@ Task Manager (Kanban Board)
 A simple Kanban-style task manager built with React and @dnd-kit.  
 Tasks can be added, deleted, reordered, and moved between columns using drag and drop.
 
+Live Demo Page: https://nguyenkhdang.github.io/kankanboard/
+
 ---
 
 Features
